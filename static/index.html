@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Image Search</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body>
+    <h1>Image Search</h1>
+    <input
+      style="width: 50%"
+      type="text"
+      id="query"
+      placeholder="e.g. chinese, cat, sketch..."
+    />
+    <button style="color: green" onclick="search()">Semantic Search</button>
+    <div id="results"></div>
+    <!-- Modal -->
+    <div id="modal">
+      <div id="modal-inner">
+        <img id="modal-img" src="" />
+        <div id="modal-body">
+          <textarea id="modal-description"></textarea>
+          <div id="modal-actions">
+            <span id="save-status"></span>
+            <button id="close-btn" onclick="closeModal()">Close</button>
+            <button id="save-btn" onclick="saveDescription()">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="static/script.js"></script>
+  </body>
+</html>
