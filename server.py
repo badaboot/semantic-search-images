@@ -4,6 +4,8 @@ from fastapi.responses import HTMLResponse
 import weaviate
 import os
 from fastapi.staticfiles import StaticFiles
+from weaviate.classes.query import MetadataQuery
+
 
 client = None
 static_dir = os.path.abspath("static")
@@ -45,13 +47,16 @@ def search(q: str):
     collection = client.collections.get("Image")
     results = collection.query.near_text(
         query=q,
-        limit=10
+        limit=10,
+         return_metadata=MetadataQuery(distance=True, certainty=True)
     )
     return [
         {
             "uuid": str(obj.uuid),
             "filepath": obj.properties["filepath"],
-            "description": obj.properties["description"]
+            "description": obj.properties["description"],
+            # certainty: 0 to 1, higher = stricter matching
+            "certainty": obj.metadata.certainty
         }
         for obj in results.objects
     ]

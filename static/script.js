@@ -17,6 +17,7 @@ async function search() {
         card.className = 'card';
         card.innerHTML = `
                     <img src="/image?path=${encodeURIComponent(item.filepath)}" />
+                    <span>${(item.certainty * 100)}</span>
                     <p>${item.description}</p>
                 `;
         card.onclick = () => openModal(item);
@@ -61,7 +62,7 @@ async function saveDescription() {
         // Selects the first img element where the id ends with 'x'
         const fileName = currentFilePath.split('/').pop();
         const img = document.querySelector(`.card img[src$='${fileName}']`);
-        img.parentElement.children[1].textContent = description;
+        img.parentElement.lastElementChild.textContent = description;
     } else {
         document.getElementById("save-status").textContent = "Error saving.";
         document.getElementById("save-status").style.color = "red";
