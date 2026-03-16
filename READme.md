@@ -1,5 +1,7 @@
 # semantic search with images
 
+Run server: `uvicorn server:app --reload`
+
 NOTE:
 
 - `description.json` is a generated file
@@ -7,8 +9,9 @@ NOTE:
 
 TODO:
 
-- after run `loop_images.sh`, need verify the output description.json is valid. Can do so with `python -c "import json; data=json.load(open('descriptions_clean.json')); print(len(data), 'entries')"` should output something like `56 entries`
+- after run `loop_images.sh`, verify the output `description.json` is valid. Can do so with `python -c "import json; data=json.load(open('descriptions_clean.json')); print(len(data), 'entries')"` should output something like `56 entries`
 - Run `check_weaviate_collection.py` to ensure text embeddings are imported correctly
+- Remove collection by `python3 remove_collection.py`
 
 ### Troubleshooting
 

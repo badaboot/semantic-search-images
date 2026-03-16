@@ -53,16 +53,13 @@ async function saveDescription() {
         body: JSON.stringify({ description }),
     });
     if (res.ok) {
-        document.getElementById("save-status").textContent = "Saved!";
-        setTimeout(
-            () => (document.getElementById("save-status").textContent = ""),
-            2000,
-        );
         // update the description in the results list        
-        // Selects the first img element where the id ends with 'x'
         const fileName = currentFilePath.split('/').pop();
         const img = document.querySelector(`.card img[src$='${fileName}']`);
-        img.parentElement.lastElementChild.textContent = description;
+        if (img) {
+            img.parentElement.lastElementChild.textContent = description;
+        }
+        closeModal();
     } else {
         document.getElementById("save-status").textContent = "Error saving.";
         document.getElementById("save-status").style.color = "red";

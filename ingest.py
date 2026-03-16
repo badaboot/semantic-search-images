@@ -17,13 +17,13 @@ if not client.collections.exists("Image"):
         vectorizer_config=wvc.config.Configure.Vectorizer.text2vec_ollama(
             # need this since weaviate is running in a container and Ollama is running on the host machine
             api_endpoint="http://host.docker.internal:11434",
-            model="nomic-embed-text"
+            model="mxbai-embed-large"
         )
     )
 
 collection = client.collections.get("Image")
 
-json_file = sys.argv[1] if len(sys.argv) > 1 else "descriptions_clean.json"
+json_file = sys.argv[1] if len(sys.argv) > 1 else "descriptions.json"
 
 with open(json_file) as f:
     data = json.load(f)
