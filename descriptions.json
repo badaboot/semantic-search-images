@@ -1,7 +1,7 @@
 [
   {
     "filepath": "./images_for_llm/original_bb.jpg",
-    "description": "The image shows a collection of small, stylized drawings of faces, primarily cats and other animals."
+    "description": "The image shows a collection of small, stylized drawings of animals."
   },
   {
     "filepath": "./images_for_llm/chainsaw_horizontal.jpg",
@@ -45,7 +45,7 @@
   },
   {
     "filepath": "./images_for_llm/lads_all_myths_poster.jpeg",
-    "description": "The image features illustrations of the characters **“Zero Two”** from the anime series *Undertale*."
+    "description": "Love and deepspace."
   },
   {
     "filepath": "./images_for_llm/幻灯片3.jpeg",

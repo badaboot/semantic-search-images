@@ -48,6 +48,7 @@ def search(q: str):
     results = collection.query.near_text(
         query=q,
         limit=10,
+        certainty=0.8,
          return_metadata=MetadataQuery(distance=True, certainty=True)
     )
     return [

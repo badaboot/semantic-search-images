@@ -19,7 +19,7 @@ first=true
 
 find "$IMAGE_DIR" -maxdepth 1 -type f | grep -iE "\.(jpg|jpeg|png|gif|webp|bmp)$" | while read -r img; do
     echo "==> $img"
-    description=$(python3 ollama-vision-cli.py "$img")
+    description=$(python3 generate_caption.py "$img")
     echo "$description"
 
     # add comma between entries but not before the first
