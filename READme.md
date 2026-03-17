@@ -1,17 +1,18 @@
-# semantic search with images
+# Semantic search with images
 
-Run server: `uvicorn server:app --reload`
+Blog post with demo and architecture diagram https://aiturtle.substack.com/p/semantic-search-with-images-using
+
+Steps
+
+1. Run Weaviate and ollama locally. Weaviate is needed to run the app, ollama is for caption generation, and requires gemma model (can change in `generate_caption.py`)
+2. Create image captions with `python3 loop_images.sh PATH_TO_IMAGE_DIR`. This adds to `descriptions.json`
+3. Run `ingest.py` for Weaviate to ingest the json file. Can check with `check_weaviate_collection.py` and remove collection with `remove_collection.py`
+4. Run server: `uvicorn server:app --reload` and go to `http://localhost:8000/` to see search in action
 
 NOTE:
 
-- `description.json` is a generated file
-- `images_for_llm/` is not provided. It's a folder that's full of images to search through
-
-TODO:
-
-- after run `loop_images.sh`, verify the output `description.json` is valid. Can do so with `python -c "import json; data=json.load(open('descriptions_clean.json')); print(len(data), 'entries')"` should output something like `56 entries`
-- Run `check_weaviate_collection.py` to ensure text embeddings are imported correctly
-- Remove collection by `python3 remove_collection.py`
+- `descriptions.json` is a generated file
+- `IMAGE_DIR` is not provided. It's a folder that's full of images to search through
 
 ### Troubleshooting
 
